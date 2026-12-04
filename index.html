@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Lapsight: see your .fit, .gpx and .tcx workout files beautifully. Private: files never leave your device." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pratyush-iitb.com/lapsight/" />
+    <meta property="og:title" content="Lapsight: see your run, walk or ride, beautifully" />
+    <meta property="og:description" content="Open a .fit, .gpx or .tcx file from your watch: route map, linked charts, splits, heart-rate zones and insights. Free, private, nothing uploaded." />
+    <meta property="og:image" content="https://pratyush-iitb.com/lapsight/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lapsight start page: a sample run around Regent's Park on a map, with distance, pace and heart rate" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b140d" />
+    <title>Lapsight: view .fit, .gpx and .tcx workout files</title>
+    <link rel="canonical" href="https://pratyush-iitb.com/lapsight/" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Lapsight", "url": "https://pratyush-iitb.com/lapsight/", "description": "See your .fit, .gpx and .tcx workout files beautifully, right in your browser. Private: files never leave your device.", "applicationCategory": "HealthApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "@id": "https://pratyush-iitb.com/#person", "name": "Pratyush Singh", "url": "https://pratyush-iitb.com/"}, "sameAs": ["https://pratyush-iitb.com/projects/lapsight/"]}</script>
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Lapsight" />
+    <script>
+      // Apply the saved light/dark choice before the page draws (see src/lib/theme.ts).
+      try {
+        var t = localStorage.getItem('fitviewer.theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <style>.boot{text-align:center;color:#e3eae4;background:#0b140d;place-content:center;gap:14px;min-height:100vh;padding:24px;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:grid}.boot img{width:56px;height:56px;margin:0 auto 4px}.boot h1{letter-spacing:-.02em;margin:0;font-size:clamp(26px,5vw,40px);line-height:1.1}.boot p{color:#97a69a;max-width:34em;margin:0 auto;font-size:16px;line-height:1.55}.boot .boot-eyebrow{font-size:13px;font-weight:600}.boot .mark-light{display:none}[data-theme=light] .boot{color:#152017;background:#ebf8ec}[data-theme=light] .boot p{color:#556959}[data-theme=light] .boot .mark-light{display:block}[data-theme=light] .boot .mark-dark{display:none}.boot a{color:#81bd74}[data-theme=light] .boot a{color:#4b853e}.boot-more>p:last-child{margin-top:18px}.boot-more h2{margin:18px 0 6px;font-size:18px}.boot-more ul,.boot-more ol{text-align:left;color:#97a69a;max-width:34em;margin:0 auto;line-height:1.55}</style>
+    <script type="module" crossorigin src="./assets/index-CMwV0v8U.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CSi_kYKO.css">
+  </head>
+  <body>
+    <div id="root">
+      <main class="boot">
+        <img class="mark-dark" src="icons/mark-dark.svg" alt="" width="56" height="56" />
+        <img class="mark-light" src="icons/mark-light.svg" alt="" width="56" height="56" />
+        <p class="boot-eyebrow">Lapsight · private workout viewer · no account · nothing uploaded</p>
+        <h1>See your run, walk or ride, beautifully.</h1>
+        <p>
+          Open a workout file from your watch and get a route map, linked charts, splits, heart-rate zones and honest
+          insights in seconds. Your file never leaves this device.
+        </p>
+        <noscript>
+          <div class="boot-more">
+            <p>Lapsight needs JavaScript turned on to open your files.</p>
+            <h2>What it does</h2>
+            <ul>
+              <li>Your route, coloured by pace, heart rate or climb</li>
+              <li>Linked charts you can zoom</li>
+              <li>Insights in plain words</li>
+              <li>Compare two workouts</li>
+              <li>A story card to share</li>
+              <li>Private by design: read on your device, no upload, no account, no tracking</li>
+            </ul>
+            <h2>How it works</h2>
+            <ol>
+              <li>Get the file: export a workout from Zepp, Garmin Connect, Coros, Strava and others (.fit, .gpx or .tcx).</li>
+              <li>Drop it in: drag it onto this page or pick it. It's read right here, in your browser.</li>
+              <li>Explore and compare: every file stays in your saved list on this device.</li>
+            </ol>
+            <p>Made by <a href="https://pratyush-iitb.com/">Pratyush</a>.</p>
+          </div>
+        </noscript>
+      </main>
+    </div>
+  </body>
+</html>
