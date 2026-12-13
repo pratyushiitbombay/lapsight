@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy · Lapsight</title>
+<meta name="description" content="Lapsight reads your workout files on your device. No upload, no account, no cookies. What stays on your device and what the site counts." />
+<link rel="canonical" href="https://lapsight.pratyush-iitb.com/privacy.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Lapsight" />
+<meta property="og:url" content="https://lapsight.pratyush-iitb.com/privacy.html" />
+<meta property="og:title" content="Privacy · Lapsight" />
+<meta property="og:description" content="Lapsight reads your workout files on your device. No upload, no account, no cookies. What stays on your device and what the site counts." />
+<meta property="og:image" content="https://lapsight.pratyush-iitb.com/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<script>
+  try {
+    var t = localStorage.getItem('fitviewer.theme');
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+<style>
+  :root { --bg: #0b140d; --surface: #141f16; --text: #e3eae4; --muted: #97a69a; --line: #26352a; --link: #81bd74; color-scheme: dark; }
+  [data-theme='light'] { --bg: #ebf8ec; --surface: #fafffb; --text: #152017; --muted: #556959; --line: #d3e6d5; --link: #4b853e; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+  header a { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 18px; }
+  header img { width: 32px; height: 32px; }
+  .mark-light { display: none; } [data-theme='light'] .mark-light { display: block; } [data-theme='light'] .mark-dark { display: none; }
+  h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 26px; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 0 0 12px; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  section p, section ul { margin: 0; color: var(--muted); }
+  section ul { padding-left: 18px; }
+  section li + li { margin-top: 4px; }
+  a { color: var(--link); }
+  footer { margin-top: 28px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<header><a href="./"><img class="mark-dark" src="icons/mark-dark.svg" alt="" width="32" height="32" /><img class="mark-light" src="icons/mark-light.svg" alt="" width="32" height="32" />Lapsight</a></header>
+<h1>Privacy</h1>
+<p class="lede">Your workouts stay on your device. Updated 13 December 2026.</p>
+<section><h2>Your workout files</h2><p>Lapsight reads .fit, .gpx and .tcx files inside your browser. They are never uploaded to us or anyone else.</p></section>
+<section><h2>What’s saved, and where</h2><p>Workouts you open and your settings (theme, max heart rate) are kept in this browser’s storage on your device. Remove them any time with Workouts ▸ Remove all, or by clearing the site’s data in your browser.</p></section>
+<section><h2>No account, no cookies, no ads</h2><p>There is nothing to sign up for. Lapsight sets no cookies and has no ads or tracking scripts.</p></section>
+<section><h2>Visit counts</h2><p>The site counts page views per day, by country and by the site you came from. It stores no IP addresses and no personal profiles.</p></section>
+<section><h2>Other services your browser talks to</h2><ul>
+<li><b>Map tiles</b> come from <a href="https://openfreemap.org/">OpenFreeMap</a>. Like any website, their server sees your IP address and the map area shown, never your workout file.</li>
+<li><b>intervals.icu sync</b> (optional): your key stays in this browser, and your browser talks to <a href="https://intervals.icu/">intervals.icu</a> directly. Lapsight never sees your key or your data. Their <a href="https://intervals.icu/privacy-policy.html">privacy policy</a> applies there.</li>
+<li><b>Hosting:</b> GitHub Pages and Cloudflare deliver the site’s files and keep their usual short-term server logs.</li>
+</ul></section>
+<section><h2>Sharing</h2><p>Story cards are made on your device. They leave it only if you download, copy or share them.</p></section>
+<section><h2>Questions</h2><p>Get in touch through <a href="https://pratyush-iitb.com/">pratyush-iitb.com</a>.</p></section>
+<footer><a href="./">← Back to Lapsight</a> · <a href="credits.html">Credits</a> · Made by <a href="https://pratyush-iitb.com/">Pratyush</a></footer>
+</main>
+</body>
+</html>

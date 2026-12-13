@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free workout file viewer: open .fit, .gpx and .tcx files from Garmin, Coros, Amazfit, Strava and more. Map, charts, splits, zones. Private: nothing uploaded." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lapsight.pratyush-iitb.com/" />
+    <meta property="og:title" content="Lapsight: see your run, walk or ride, beautifully" />
+    <meta property="og:description" content="Open a .fit, .gpx or .tcx file from your watch: route map, linked charts, splits, heart-rate zones and insights. Free, private, nothing uploaded." />
+    <meta property="og:image" content="https://lapsight.pratyush-iitb.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lapsight start page: a sample run around Regent's Park on a map, with distance, pace and heart rate" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b140d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ebf8ec" media="(prefers-color-scheme: light)" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Pratyush Singh" />
+    <meta property="og:site_name" content="Lapsight" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:title" content="Lapsight: see your run, walk or ride, beautifully" />
+    <meta name="twitter:description" content="Open a .fit, .gpx or .tcx file from your watch: route map, linked charts, splits, heart-rate zones and insights. Free, private, nothing uploaded." />
+    <meta name="twitter:image" content="https://lapsight.pratyush-iitb.com/og.jpg" />
+    <meta name="twitter:image:alt" content="Lapsight start page: a sample run around Regent's Park on a map, with distance, pace and heart rate" />
+    <title>Lapsight: view .fit, .gpx and .tcx workout files</title>
+    <link rel="canonical" href="https://lapsight.pratyush-iitb.com/" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Lapsight", "url": "https://lapsight.pratyush-iitb.com/", "description": "See your .fit, .gpx and .tcx workout files beautifully, right in your browser: route map, linked charts, splits, heart-rate zones and plain-word insights. Private: files never leave your device.", "applicationCategory": "HealthApplication", "applicationSubCategory": "Workout file viewer", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript. Works in Chrome, Edge, Safari and Firefox; installable as an app.", "isAccessibleForFree": true, "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://lapsight.pratyush-iitb.com/og.jpg", "screenshot": ["https://lapsight.pratyush-iitb.com/showcase/mac-light.webp", "https://lapsight.pratyush-iitb.com/showcase/iphone-light.webp"], "featureList": ["Opens .fit, .gpx and .tcx files (also .gz)", "Route map coloured by pace, heart rate or climb", "Linked heart-rate, pace and elevation charts", "Splits, heart-rate zones and plain-word insights", "Compare two workouts", "Shareable story card", "Automatic sync through intervals.icu", "Works offline as an installed app", "Private: files are read on your device, nothing uploaded"], "author": {"@type": "Person", "@id": "https://pratyush-iitb.com/#person", "name": "Pratyush Singh", "url": "https://pratyush-iitb.com/"}, "sameAs": ["https://pratyush-iitb.com/projects/lapsight/"]}</script>
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Lapsight" />
+    <script>
+      // New address (2026-12-12): lapsight.pratyush-iitb.com. On the old address, visitors without saved workouts are
+      // forwarded; anyone with workouts saved here stays (browser storage is per address) and App.tsx shows a notice bar.
+      (function () {
+        var h = location.hostname;
+        if (h !== 'pratyush-iitb.com' && h !== 'pratyushiitbombay.github.io') return;
+        var to = 'https://lapsight.pratyush-iitb.com' + location.pathname.replace(/^\/lapsight/, '') + location.search + location.hash;
+        function go() { location.replace(to); }
+        function stay() { window.__lapsightMoved = to; window.dispatchEvent(new Event('lapsight-moved')); }
+        try {
+          if (!indexedDB.databases) return go();
+          indexedDB.databases().then(function (list) {
+            if (!list.some(function (d) { return d.name === 'fit-viewer'; })) return go();
+            var req = indexedDB.open('fit-viewer');
+            req.onerror = go;
+            req.onsuccess = function () {
+              var db = req.result;
+              if (!db.objectStoreNames.contains('workouts')) { db.close(); return go(); }
+              var count = db.transaction('workouts').objectStore('workouts').count();
+              count.onsuccess = function () { db.close(); count.result > 0 ? stay() : go(); };
+              count.onerror = function () { db.close(); go(); };
+            };
+          }, go);
+        } catch (e) { go(); }
+      })();
+    </script>
+    <script>
+      // Apply the saved light/dark choice before the page draws (see src/lib/theme.ts).
+      try {
+        var t = localStorage.getItem('fitviewer.theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <style>.boot{text-align:center;color:#e3eae4;background:#0b140d;place-content:center;gap:14px;min-height:100vh;padding:24px;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:grid}.boot img{width:56px;height:56px;margin:0 auto 4px}.boot h1{letter-spacing:-.02em;margin:0;font-size:clamp(26px,5vw,40px);line-height:1.1}.boot p{color:#97a69a;max-width:34em;margin:0 auto;font-size:16px;line-height:1.55}.boot .boot-eyebrow{font-size:13px;font-weight:600}.boot .mark-light{display:none}[data-theme=light] .boot{color:#152017;background:#ebf8ec}[data-theme=light] .boot p{color:#556959}[data-theme=light] .boot .mark-light{display:block}[data-theme=light] .boot .mark-dark{display:none}.boot a{color:#81bd74}[data-theme=light] .boot a{color:#4b853e}.boot-more>p:last-child{margin-top:18px}.boot-more h2{margin:18px 0 6px;font-size:18px}.boot-more h3{margin:12px 0 4px;font-size:15px}.boot-more>p{max-width:34em;margin-left:auto;margin-right:auto}.boot-more ul,.boot-more ol{text-align:left;color:#97a69a;max-width:34em;margin:0 auto;line-height:1.55}</style>
+    <script type="module" crossorigin src="./assets/index-CNTGXTOb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CULh3kUY.css">
+  </head>
+  <body>
+    <div id="root">
+      <main class="boot">
+        <img class="mark-dark" src="icons/mark-dark.svg" alt="" width="56" height="56" />
+        <img class="mark-light" src="icons/mark-light.svg" alt="" width="56" height="56" />
+        <p class="boot-eyebrow">Lapsight · private workout viewer · no account · nothing uploaded</p>
+        <h1>See your run, walk or ride, beautifully.</h1>
+        <p>
+          Open a workout file from your watch and get a route map, linked charts, splits, heart-rate zones and honest
+          insights in seconds. Your file never leaves this device.
+        </p>
+        <noscript>
+          <div class="boot-more">
+            <p>Lapsight needs JavaScript turned on to open your files.</p>
+            <h2>What it does</h2>
+            <ul>
+              <li>Your route, coloured by pace, heart rate or climb</li>
+              <li>Linked charts you can zoom</li>
+              <li>Insights in plain words</li>
+              <li>Compare two workouts</li>
+              <li>A story card to share</li>
+              <li>Every workout kept on your device, week by week</li>
+              <li>The story of each workout in one sentence</li>
+              <li>Private by design: read on your device, no upload, no account, no cookies; the site only counts visits</li>
+            </ul>
+            <h2>How it works</h2>
+            <h3>Automatic (recommended)</h3>
+            <ol>
+              <li>Your watch app sends workouts to intervals.icu, a free training site. Zepp, Garmin, Coros and others can send to it.</li>
+              <li>Connect it here once with your intervals.icu key. New workouts appear whenever you open Lapsight.</li>
+            </ol>
+            <p>Step-by-step: make a free intervals.icu account; link your watch app (Amazfit/Zepp: Profile, 3rd-party account linking, intervals.icu; Garmin, Coros, Polar, Suunto, Wahoo: in intervals.icu settings; Apple Watch: HealthFit or Intervals.icu Companion; Samsung Galaxy Watch: Health Sync); check workouts arrive; copy your API key from intervals.icu settings, Developer Settings; paste it in Lapsight. Full guide: <a href="https://lapsight.pratyush-iitb.com/#sync-guide">Set up automatic sync</a>.</p>
+            <h3>By hand</h3>
+            <ol>
+              <li>Export the workout: a .fit, .gpx or .tcx file from your watch app, or from a Strava export.</li>
+              <li>Drop it on this page, or click to pick it. It is read right here; nothing is uploaded.</li>
+            </ol>
+            <h3>Use it like an app</h3>
+            <p>Install Lapsight to open it in its own window from your Dock or home screen, even offline. Chrome or Edge: the Install button. Safari on a Mac: File, Add to Dock. iPhone: Share, Add to Home Screen.</p>
+            <p>Made by <a href="https://pratyush-iitb.com/">Pratyush</a> · <a href="privacy.html">Privacy</a> · <a href="credits.html">Credits</a></p>
+          </div>
+        </noscript>
+      </main>
+    </div>
+  </body>
+</html>

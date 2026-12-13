@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Credits · Lapsight</title>
+<meta name="description" content="The maps, open-source software, fonts and pictures that Lapsight is built with, and their licences." />
+<link rel="canonical" href="https://lapsight.pratyush-iitb.com/credits.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Lapsight" />
+<meta property="og:url" content="https://lapsight.pratyush-iitb.com/credits.html" />
+<meta property="og:title" content="Credits · Lapsight" />
+<meta property="og:description" content="The maps, open-source software, fonts and pictures that Lapsight is built with, and their licences." />
+<meta property="og:image" content="https://lapsight.pratyush-iitb.com/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<script>
+  try {
+    var t = localStorage.getItem('fitviewer.theme');
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+<style>
+  :root { --bg: #0b140d; --surface: #141f16; --text: #e3eae4; --muted: #97a69a; --line: #26352a; --link: #81bd74; color-scheme: dark; }
+  [data-theme='light'] { --bg: #ebf8ec; --surface: #fafffb; --text: #152017; --muted: #556959; --line: #d3e6d5; --link: #4b853e; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+  header a { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 18px; }
+  header img { width: 32px; height: 32px; }
+  .mark-light { display: none; } [data-theme='light'] .mark-light { display: block; } [data-theme='light'] .mark-dark { display: none; }
+  h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 26px; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 0 0 12px; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  section p, section ul { margin: 0; color: var(--muted); }
+  section ul { padding-left: 18px; }
+  section li + li { margin-top: 4px; }
+  a { color: var(--link); }
+  footer { margin-top: 28px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<header><a href="./"><img class="mark-dark" src="icons/mark-dark.svg" alt="" width="32" height="32" /><img class="mark-light" src="icons/mark-light.svg" alt="" width="32" height="32" />Lapsight</a></header>
+<h1>Credits</h1>
+<p class="lede">Lapsight is built on the work of these projects. Thank you.</p>
+<section><h2>Maps</h2><ul>
+<li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, under the Open Database License.</li>
+<li>Map tiles and styles: <a href="https://openfreemap.org/">OpenFreeMap</a>, <a href="https://openmaptiles.org/">© OpenMapTiles</a>.</li>
+<li>Map display: <a href="https://maplibre.org/">MapLibre GL JS</a> (BSD 3-Clause).</li>
+</ul></section>
+<section><h2>Software</h2><ul>
+<li><a href="https://developer.garmin.com/fit/">Garmin FIT SDK</a> reads .fit files (FIT Protocol License).</li>
+<li><a href="https://react.dev/">React</a> (MIT) and <a href="https://github.com/101arrowz/fflate">fflate</a> (MIT) for backups.</li>
+</ul></section>
+<section><h2>Lettering</h2><p>The “Lapsight” wordmark is drawn from <a href="https://fonts.google.com/specimen/Kalam">Kalam</a> by the Indian Type Foundry (SIL Open Font License 1.1).</p></section>
+<section><h2>Pictures</h2><ul>
+<li>Device frames: <a href="https://mockups-design.com/">mockups-design.com</a>.</li>
+<li>The sample run is made up. Its route follows OpenStreetMap paths around Regent’s Park, London.</li>
+</ul></section>
+<section><h2>Sync</h2><p>Automatic sync uses <a href="https://intervals.icu/">intervals.icu</a>, a free training site by David Tinker.</p></section>
+<section><h2>Trademarks</h2><p>Garmin, Coros, Wahoo, Suunto, Amazfit, Zepp, Strava, Apple, Samsung and intervals.icu belong to their owners. Lapsight is an independent project and isn’t affiliated with any of them.</p></section>
+<footer><a href="./">← Back to Lapsight</a> · <a href="privacy.html">Privacy</a> · Made by <a href="https://pratyush-iitb.com/">Pratyush</a></footer>
+</main>
+</body>
+</html>
