@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lapsight.pratyush-iitb.com/sitemap.xml

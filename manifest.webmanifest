@@ -1,0 +1,104 @@
+{
+  "name": "Lapsight",
+  "short_name": "Lapsight",
+  "description": "See your .fit, .gpx and .tcx workout files beautifully. Private: files never leave your device.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b140d",
+  "theme_color": "#0b140d",
+  "categories": [
+    "health",
+    "fitness",
+    "sports"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-monochrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
+    }
+  ],
+  "share_target": {
+    "action": "./share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "files": [
+        {
+          "name": "file",
+          "accept": [
+            ".fit",
+            ".gpx",
+            ".tcx",
+            ".gz",
+            "application/octet-stream",
+            "application/vnd.ant.fit",
+            "application/fit",
+            "application/gpx+xml",
+            "application/vnd.garmin.tcx+xml",
+            "application/xml",
+            "text/xml",
+            "application/gzip",
+            "application/x-gzip",
+            ".zip",
+            "application/zip",
+            "application/x-zip-compressed"
+          ]
+        }
+      ]
+    }
+  },
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/octet-stream": [
+          ".fit"
+        ],
+        "application/gpx+xml": [
+          ".gpx"
+        ],
+        "application/vnd.garmin.tcx+xml": [
+          ".tcx"
+        ]
+      },
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ],
+      "launch_type": "multiple-clients"
+    }
+  ]
+}
